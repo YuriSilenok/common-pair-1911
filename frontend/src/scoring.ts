@@ -32,6 +32,7 @@ export function rankCandidate(date:string,index:number,periods:Period[],particip
     const lessons=participantLessons(participant,schedule,date);
     const occupied=periods.flatMap((period,i)=>(edits[editKey(year,participant,date,period)]??isBusy(lessons,period))?[i]:[]);
     if(occupied.includes(index))return {participant,status:'busy',score:0,holes:[],occupied,lessons};
+    if(!occupied.length)return {participant,status:'free',score:-1,holes:[],occupied,lessons};
     const withMeeting=[...occupied,index];
     const first=Math.min(...withMeeting),last=Math.max(...withMeeting);
     const holes=periods.flatMap((_,i)=>i>=first&&i<=last&&i!==index&&!occupied.includes(i)?[i]:[]);
