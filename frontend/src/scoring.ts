@@ -42,6 +42,13 @@ export function rankCandidate(date:string,index:number,periods:Period[],particip
   return {date,index,period:periods[index],status,score:contributions.reduce((total,c)=>total+c.score,0),contributions};
 }
 export function heatColor(score:number,min:number,max:number):string{
-  const t=max===min?1:(score-min)/(max-min);
-  return `hsl(${Math.round(6+125*t)} 46% 88%)`;
+  const t=max===min?1:Math.max(0,Math.min(1,(score-min)/(max-min)));
+  // Developer mockup: red #f9e3dd → white → green #ddf2e7, without a yellow band.
+  const red=[249,227,221],neutral=[255,255,255],green=[221,242,231];
+  const from=t<.5?red:neutral,to=t<.5?neutral:green,amount=t<.5?t*2:(t-.5)*2;
+  return `rgb(${from.map((v,i)=>Math.round(v+(to[i]-v)*amount)).join(', ')})`;
+}
+export function heatTextColor(score:number,min:number,max:number):string{
+  const t=max===min?1:Math.max(0,Math.min(1,(score-min)/(max-min)));
+  return t>.5?'#174c34':t<.5?'#7a3421':'#0c2c5b';
 }
