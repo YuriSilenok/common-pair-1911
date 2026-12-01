@@ -108,6 +108,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .heat-cell.selected { box-shadow:inset 0 0 0 2px #0c2c5b; }
 .manual-notice { background:#d3edff; color:#0c2c5b; }
 .editor-schedule,.schedule-name svg,.schedule-icon { color:#145c94; }
-/* Score palette from the supplied mockup: semantic colors, not brand blue. */
-.gradient { background:linear-gradient(90deg,#ddf2e7 0%,#ffffff 50%,#f9e3dd 100%); }
+/* Weight palette matches room-finder-1072; red/green scale is superseded. */
+.gradient { background:linear-gradient(90deg,#d3edff 0%,color-mix(in srgb,#d3edff 20%,#f7f8fa) 100%); }
 .heat-cell.free strong,.heat-cell.free>span,.heat-cell.free .best-mark { color:inherit; }
