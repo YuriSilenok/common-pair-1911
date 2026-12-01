@@ -95,3 +95,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 /* Direct schedule links remain separate from selection and editing actions. */
 .schedule-name{display:inline-flex;align-items:center;gap:6px;max-width:100%;text-decoration:none;color:#0c2c5b;line-height:1.5}.schedule-name strong{min-width:0}.schedule-name svg{flex-shrink:0;color:#0879cc}.schedule-name:hover{text-decoration:underline;text-underline-offset:3px}.inline-schedule{display:inline-flex;vertical-align:baseline}.results .result-row{display:flex;align-items:stretch;border-bottom:1px solid #e7eef5}.results .result-row>button{flex:1;min-width:0;border-bottom:0}.schedule-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:38px;min-height:40px;color:#0879cc;text-decoration:none}.schedule-icon:hover{background:#d3edff}.editor-schedule{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;color:#0879cc;text-decoration:none;margin-bottom:8px}.editor-schedule:hover{text-decoration:underline;text-underline-offset:3px}.contribution-heading .schedule-name{font-size:.875rem;font-weight:500;min-width:0}.contribution-heading .schedule-name strong{font-weight:500}.schedule-name:focus-visible,.schedule-icon:focus-visible,.editor-schedule:focus-visible{outline:3px solid #0d94f5;outline-offset:2px}
+
+/* Canonical handoff values: docs/design-guidelines.md. */
+.sidebar-intro,.sidebar-footer,.brand small,.field,.search input::placeholder,.participant small,.participant-heading,.group-draft .field,.stat>span,.stat strong small,.heading p,.topbar,.topbar>a,.day-title,.time-title span,.table-hint,.section-title>span,.best-option>div>span,.rules p,.empty p,.editor-hint,.editor-footer>span,.contribution p,.dialog-time,.dialog-note,.legend,footer { color:#516880; }
+.primary-stat>div>span,.primary-stat strong small { color:#d3edff; }
+.field select,.search input,.contribution-heading .schedule-name { color:#0c2c5b; }
+.calendar,.field select,.search,.group-draft,.participant,.contribution,.results,.rules,.edit-cell,.score-dialog .contribution,.manual-notice,.reset-week,.today,.refresh,.best-option,.results .result-row { border-color:#e7f0f7; }
+.heat-cell.busy { background:#e8ebee; }
+.heat-cell.busy strong,.heat-cell.busy>span { color:#445263; }
+.heat-cell.unknown { background:#fff3d6; }
+.heat-cell.unknown strong,.heat-cell.unknown>span { color:#70500d; }
+.heat-cell.selected { box-shadow:inset 0 0 0 2px #0c2c5b; }
+.manual-notice { background:#d3edff; color:#0c2c5b; }
+.editor-schedule,.schedule-name svg,.schedule-icon { color:#145c94; }
