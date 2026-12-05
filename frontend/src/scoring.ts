@@ -33,9 +33,10 @@ export function rankCandidate(date:string,index:number,periods:Period[],particip
     const occupied=periods.flatMap((period,i)=>(edits[editKey(year,participant,date,period)]??isBusy(lessons,period))?[i]:[]);
     if(occupied.includes(index))return {participant,status:'busy',score:0,holes:[],occupied,lessons};
     if(!occupied.length)return {participant,status:'free',score:-1,holes:[],occupied,lessons};
-    const withMeeting=[...occupied,index];
-    const first=Math.min(...withMeeting),last=Math.max(...withMeeting);
-    const holes=periods.flatMap((_,i)=>i>=first&&i<=last&&i!==index&&!occupied.includes(i)?[i]:[]);
+    // Only the distance to the nearest class concerns this meeting; unrelated daily gaps do not.
+    const nearest=occupied.reduce((best,i)=>Math.abs(i-index)<Math.abs(best-index)?i:best);
+    const first=Math.min(index,nearest),last=Math.max(index,nearest);
+    const holes=periods.flatMap((_,i)=>i>first&&i<last?[i]:[]);
     return {participant,status:'free',score:-holes.length,holes,occupied,lessons};
   });
   const status=contributions.some(c=>c.status==='unknown')?'unknown':contributions.some(c=>c.status==='busy')?'busy':'free';
