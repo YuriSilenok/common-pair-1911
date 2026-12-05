@@ -111,3 +111,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 /* Weight palette matches room-finder-1072; red/green scale is superseded. */
 .gradient { background:linear-gradient(90deg,#d3edff 0%,color-mix(in srgb,#d3edff 20%,#f7f8fa) 100%); }
 .heat-cell.free strong,.heat-cell.free>span,.heat-cell.free .best-mark { color:inherit; }
+/* Best-weight frame is drawn inward to avoid changing cell size or table layout. */
+.heat-cell.free.best-weight,.heat-cell.free.best-weight:hover,.heat-cell.free.best-weight.selected,.best-option.best-weight,.best-option.best-weight:hover { box-shadow:inset 0 0 0 3px #0c2c5b; }
